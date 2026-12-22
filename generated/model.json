@@ -1,0 +1,81 @@
+{
+  "system": "shop",
+  "nodes": [
+    {
+      "id": "browser",
+      "type": "external",
+      "zone": "internet"
+    },
+    {
+      "id": "gateway",
+      "type": "process",
+      "zone": "dmz"
+    },
+    {
+      "id": "orders_service",
+      "type": "process",
+      "zone": "internal"
+    },
+    {
+      "id": "orders_db",
+      "type": "datastore",
+      "zone": "data"
+    }
+  ],
+  "flows": [
+    {
+      "id": "f1",
+      "source": "browser",
+      "target": "gateway",
+      "source_zone": "internet",
+      "target_zone": "dmz",
+      "protocol": "https",
+      "auth": true,
+      "rate_limit": true,
+      "audit_log": true,
+      "endpoints": [
+        "/api/orders",
+        "/api/orders/{id}"
+      ],
+      "crosses_boundary": true
+    },
+    {
+      "id": "f2",
+      "source": "gateway",
+      "target": "orders_service",
+      "source_zone": "dmz",
+      "target_zone": "internal",
+      "protocol": "https",
+      "auth": true,
+      "rate_limit": true,
+      "audit_log": true,
+      "endpoints": [],
+      "crosses_boundary": true
+    },
+    {
+      "id": "f3",
+      "source": "orders_service",
+      "target": "orders_db",
+      "source_zone": "internal",
+      "target_zone": "data",
+      "protocol": "jdbc",
+      "auth": true,
+      "rate_limit": true,
+      "audit_log": true,
+      "endpoints": [],
+      "crosses_boundary": true
+    }
+  ],
+  "api_endpoints": [
+    {
+      "path": "/api/orders",
+      "method": "GET",
+      "secured": true
+    },
+    {
+      "path": "/api/orders/{id}",
+      "method": "GET",
+      "secured": true
+    }
+  ]
+}

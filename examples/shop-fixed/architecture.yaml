@@ -1,0 +1,40 @@
+system: shop
+nodes:
+  - id: browser
+    type: external
+    zone: internet
+  - id: gateway
+    type: process
+    zone: dmz
+  - id: orders_service
+    type: process
+    zone: internal
+  - id: orders_db
+    type: datastore
+    zone: data
+
+flows:
+  - id: f1
+    from: browser
+    to: gateway
+    protocol: https
+    endpoints: ["/api/orders", "/api/orders/{id}"]
+    auth: true
+    rate_limit: true
+    audit_log: true
+
+  - id: f2
+    from: gateway
+    to: orders_service
+    protocol: https
+    auth: true
+    rate_limit: true
+    audit_log: true
+
+  - id: f3
+    from: orders_service
+    to: orders_db
+    protocol: jdbc
+    auth: true
+    rate_limit: true
+    audit_log: true

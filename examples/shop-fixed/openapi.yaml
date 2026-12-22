@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: Shop API
+  version: 1.0.0
+
+components:
+  securitySchemes:
+    keycloak:
+      type: openIdConnect
+      openIdConnectUrl: https://keycloak.example.com/realms/shop/.well-known/openid-configuration
+
+paths:
+  /api/orders:
+    get:
+      summary: Liste des commandes
+      security:
+        - keycloak: []
+      responses:
+        "200": { description: OK }
+  /api/orders/{id}:
+    get:
+      summary: Détail d'une commande
+      security:
+        - keycloak: []
+      responses:
+        "200": { description: OK }

@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph internet
+    browser[browser]
+  end
+  subgraph dmz
+    gateway[gateway]
+  end
+  subgraph internal
+    orders_service[orders_service]
+  end
+  subgraph data
+    orders_db[(orders_db)]
+  end
+
+  browser -->|"f1 https"| gateway
+  gateway -->|"f2 https auth rate_limit"| orders_service
+  orders_service -->|"f3 jdbc auth audit_log"| orders_db
